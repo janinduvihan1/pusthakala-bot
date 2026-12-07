@@ -3,6 +3,13 @@ from flask import Flask
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import Application, CommandHandler, MessageHandler, CallbackQueryHandler, filters, ContextTypes
 
+# --- FIX FOR RENDER / PYTHON 3.14 EVENT LOOP ERROR - DO NOT DELETE ---
+try:
+    asyncio.get_event_loop()
+except RuntimeError:
+    asyncio.set_event_loop(asyncio.new_event_loop())
+# ---------------------------------------------------------------------
+
 # --- RENDER KEEP ALIVE - DO NOT DELETE ---
 app_flask = Flask(__name__)
 @app_flask.route('/')
@@ -198,4 +205,5 @@ def main():
     print("Bot running on Render...")
     app.run_polling()
 
-main()
+if __name__ == '__main__':
+    main()
